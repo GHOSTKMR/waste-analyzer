@@ -795,6 +795,22 @@
           pdf.line(margin, pageH - 12, pageW - margin, pageH - 12);
           pdf.setFontSize(7); pdf.setTextColor(...MUTED); pdf.setFont('helvetica', 'normal');
           pdf.text('Waste Master Report · Confidential · Internal use only', margin, pageH - 7);
+
+          // Hyperlink footer: "dev ghostkmr" → https://github.com/GHOSTKMR
+          const linkText = 'dev ghostkmr';
+          const linkUrl = 'https://github.com/GHOSTKMR';
+          pdf.setTextColor(30, 64, 175); // accent blue so it reads as a link
+          const linkX = pageW / 2;
+          pdf.text(linkText, linkX, pageH - 7, { align: 'center' });
+          // Compute width of the text to make the clickable area exact
+          const linkWidth = pdf.getTextWidth(linkText);
+          pdf.link(linkX - linkWidth / 2, pageH - 9, linkWidth, 4, { url: linkUrl });
+          // Optional underline for a classic hyperlink look
+          pdf.setDrawColor(30, 64, 175);
+          pdf.setLineWidth(0.2);
+          pdf.line(linkX - linkWidth / 2, pageH - 6.2, linkX + linkWidth / 2, pageH - 6.2);
+          pdf.setTextColor(...MUTED);
+
           pdf.text(`Page ${pageNum} of ${totalPages}`, pageW - margin, pageH - 7, { align: 'right' });
         }
 
